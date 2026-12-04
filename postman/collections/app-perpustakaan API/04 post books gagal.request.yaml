@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/books/4"
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+        "judul": "Buku Sukses 2",
+        "penulis": "Saya",
+        "penerbit": "Saya Juga",
+        "tahun_terbit": 2026,
+        "isbn": "0987654321",
+        "stok": 10,
+        "category_id": 1
+    }
+order: 5000

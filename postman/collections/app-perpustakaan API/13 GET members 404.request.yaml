@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{base_url}}/members/99999"
+method: GET
+order: 14000

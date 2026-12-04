@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{base_url}}/loans/99999/kembalikan"
+method: PUT
+order: 19000
