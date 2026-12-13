@@ -1,4 +1,4 @@
 $kind: http-request
-url: "{{base_url}}/members"
+url: "{{base_url}}/stats"
 method: GET
 order: 12000
