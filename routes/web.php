@@ -3,10 +3,11 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\MemberController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
 
 // ===== PUBLIK (boleh diakses tanpa login) =====
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -15,17 +16,18 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // ===== TERPROTEKSI (wajib login) =====
 Route::middleware(['auth'])->group(function () {
-    Route::get('/', function () {
-        return redirect()->route('books.index');
-    });
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('books', BookController::class);
     Route::resource('members', MemberController::class);
+
+    // Laporan harus di ATAS resource('loans')
+    Route::get('/loans/report', [LoanController::class, 'report'])->name('loans.report');
     Route::resource('loans', LoanController::class);
     Route::put('/loans/{id}/kembalikan', [LoanController::class, 'kembalikan'])
         ->name('loans.kembalikan');
-   
-        // Tugas: profil dan ganti password
+
+    // Tugas: profil dan ganti password
     Route::get('/profil', [ProfileController::class, 'show'])->name('profil');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profil.password');
 

@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@pens.ac.id'],
             [
-                'name' => 'Admin Perpustakaan',
+                'name' => 'Mas Amba',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
             ]
@@ -22,7 +22,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'petugas1@pens.ac.id'],
             [
-                'name' => 'Petugas Satu',
+                'name' => 'Mas Rusdi',
                 'password' => Hash::make('password'),
                 'role' => 'petugas',
             ]
@@ -31,7 +31,7 @@ class UserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'petugas2@pens.ac.id'],
             [
-                'name' => 'Petugas Dua',
+                'name' => 'Mas Irul',
                 'password' => Hash::make('password'),
                 'role' => 'petugas',
             ]
